@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Feedback (By Course Teacher)</title>
+    <link rel="stylesheet" href="teacher.css">
+    <style>
+        /* Optional inline confirmation style */
+        button[type="submit"] {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background-color: #0d6efd;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #0b5ed7;
+        }
+
+        textarea {
+            width: 100%;
+            height: 80px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <header class="top-header">
+        <img src="images/BAUET-Logo-1.png" alt="BAUET Logo">
+        <h1>Bangladesh Army University of Engineering & Technology</h1>
+    </header>
+
+    <div class="sidebar">
+        <img src="images/bauet_logo.png" alt="BAUET Logo">
+    </div>
+
+    <div class="main-content">
+        <div class="top-bar">
+            <h2>Course Feedback (By Course Teacher)</h2>
+        </div>
+
+        <div class="container">
+            <form action="teachercoursefeedback.php" method="post" onsubmit="return confirm('Are you sure you want to submit the feedback?');">
+                <p>Dear Faculty Members,</p>
+                <p>As we approach the end of the semester, your input is invaluable in helping us assess and enhance our academic programs. Please follow the instructions below to complete the Course Feedback Form. Your thoughtful feedback is crucial for maintaining and improving the quality of our courses.</p>
+
+                <table>
+                    <tr>
+                        <td><strong>Teacher’s Name:</strong></td>
+                        <td><input type="text" name="teacherName" required></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Designation & Dept.:</strong></td>
+                        <td><input type="text" name="designation" required></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Session:</strong></td>
+                        <td><input type="text" name="session" required></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Batch:</strong></td>
+                        <td><input type="text" name="batch" required></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Course Code & Title:</strong></td>
+                        <td><input type="text" name="course" required></td>
+                    </tr>
+                </table>
+
+                <h3>Please rate the following using: 4 = Excellent, 3 = Good, 2 = Average, 1 = Poor</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Description</th>
+                            <th>4</th>
+                            <th>3</th>
+                            <th>2</th>
+                            <th>1</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td colspan="5"><strong>Course Content</strong></td></tr>
+                        <tr>
+                            <td>Relevance of course content to program outcomes</td>
+                            <td><input type="radio" name="course_content_relevance" value="4" required></td>
+                            <td><input type="radio" name="course_content_relevance" value="3"></td>
+                            <td><input type="radio" name="course_content_relevance" value="2"></td>
+                            <td><input type="radio" name="course_content_relevance" value="1"></td>
+                        </tr>
+                        <tr>
+                            <td>Clarity and comprehensiveness of course objectives</td>
+                            <td><input type="radio" name="course_objectives" value="4" required></td>
+                            <td><input type="radio" name="course_objectives" value="3"></td>
+                            <td><input type="radio" name="course_objectives" value="2"></td>
+                            <td><input type="radio" name="course_objectives" value="1"></td>
+                        </tr>
+                        <tr>
+                            <td>Alignment of course with industry trends</td>
+                            <td><input type="radio" name="course_alignment" value="4" required></td>
+                            <td><input type="radio" name="course_alignment" value="3"></td>
+                            <td><input type="radio" name="course_alignment" value="2"></td>
+                            <td><input type="radio" name="course_alignment" value="1"></td>
+                        </tr>
+
+                        <tr><td colspan="5"><strong>Teaching Methods</strong></td></tr>
+                        <tr>
+                            <td>Effectiveness of teaching methods</td>
+                            <td><input type="radio" name="teaching_methods" value="4" required></td>
+                            <td><input type="radio" name="teaching_methods" value="3"></td>
+                            <td><input type="radio" name="teaching_methods" value="2"></td>
+                            <td><input type="radio" name="teaching_methods" value="1"></td>
+                        </tr>
+                        <tr>
+                            <td>Use of innovative tools</td>
+                            <td><input type="radio" name="innovative_tools" value="4" required></td>
+                            <td><input type="radio" name="innovative_tools" value="3"></td>
+                            <td><input type="radio" name="innovative_tools" value="2"></td>
+                            <td><input type="radio" name="innovative_tools" value="1"></td>
+                        </tr>
+                        <tr>
+                            <td>Real-world examples/case studies</td>
+                            <td><input type="radio" name="real_world" value="4" required></td>
+                            <td><input type="radio" name="real_world" value="3"></td>
+                            <td><input type="radio" name="real_world" value="2"></td>
+                            <td><input type="radio" name="real_world" value="1"></td>
+                        </tr>
+
+                        <tr><td colspan="5"><strong>Assessment Methods</strong></td></tr>
+                        <tr>
+                            <td>Assessment aligned with learning outcomes</td>
+                            <td><input type="radio" name="assessment_alignment" value="4" required></td>
+                            <td><input type="radio" name="assessment_alignment" value="3"></td>
+                            <td><input type="radio" name="assessment_alignment" value="2"></td>
+                            <td><input type="radio" name="assessment_alignment" value="1"></td>
+                        </tr>
+                        <tr>
+                            <td>Fairness of assessments</td>
+                            <td><input type="radio" name="assessment_fairness" value="4" required></td>
+                            <td><input type="radio" name="assessment_fairness" value="3"></td>
+                            <td><input type="radio" name="assessment_fairness" value="2"></td>
+                            <td><input type="radio" name="assessment_fairness" value="1"></td>
+                        </tr>
+                        <tr>
+                            <td>Feedback to students</td>
+                            <td><input type="radio" name="feedback" value="4" required></td>
+                            <td><input type="radio" name="feedback" value="3"></td>
+                            <td><input type="radio" name="feedback" value="2"></td>
+                            <td><input type="radio" name="feedback" value="1"></td>
+                        </tr>
+
+                        <tr><td colspan="5"><strong>Student Engagement</strong></td></tr>
+                        <tr>
+                            <td>Opportunities for participation</td>
+                            <td><input type="radio" name="engagement" value="4" required></td>
+                            <td><input type="radio" name="engagement" value="3"></td>
+                            <td><input type="radio" name="engagement" value="2"></td>
+                            <td><input type="radio" name="engagement" value="1"></td>
+                        </tr>
+                        <tr>
+                            <td>Use of group work</td>
+                            <td><input type="radio" name="collaboration" value="4" required></td>
+                            <td><input type="radio" name="collaboration" value="3"></td>
+                            <td><input type="radio" name="collaboration" value="2"></td>
+                            <td><input type="radio" name="collaboration" value="1"></td>
+                        </tr>
+                        <tr>
+                            <td>Critical thinking encouragement</td>
+                            <td><input type="radio" name="critical_thinking" value="4" required></td>
+                            <td><input type="radio" name="critical_thinking" value="3"></td>
+                            <td><input type="radio" name="critical_thinking" value="2"></td>
+                            <td><input type="radio" name="critical_thinking" value="1"></td>
+                        </tr>
+
+                        <tr><td colspan="5"><strong>Learning Resources</strong></td></tr>
+                        <tr>
+                            <td>Availability of learning resources</td>
+                            <td><input type="radio" name="learning_resources" value="4" required></td>
+                            <td><input type="radio" name="learning_resources" value="3"></td>
+                            <td><input type="radio" name="learning_resources" value="2"></td>
+                            <td><input type="radio" name="learning_resources" value="1"></td>
+                        </tr>
+                        <tr>
+                            <td>Quality of supplementary materials</td>
+                            <td><input type="radio" name="supplementary_materials" value="4" required></td>
+                            <td><input type="radio" name="supplementary_materials" value="3"></td>
+                            <td><input type="radio" name="supplementary_materials" value="2"></td>
+                            <td><input type="radio" name="supplementary_materials" value="1"></td>
+                        </tr>
+
+                        <tr><td colspan="5"><strong>Overall Course Effectiveness</strong></td></tr>
+                        <tr>
+                            <td>Course learning outcomes achieved</td>
+                            <td><input type="radio" name="course_effectiveness" value="4" required></td>
+                            <td><input type="radio" name="course_effectiveness" value="3"></td>
+                            <td><input type="radio" name="course_effectiveness" value="2"></td>
+                            <td><input type="radio" name="course_effectiveness" value="1"></td>
+                        </tr>
+                        <tr>
+                            <td>Contribution to program objectives</td>
+                            <td><input type="radio" name="program_objectives" value="4" required></td>
+                            <td><input type="radio" name="program_objectives" value="3"></td>
+                            <td><input type="radio" name="program_objectives" value="2"></td>
+                            <td><input type="radio" name="program_objectives" value="1"></td>
+                        </tr>
+                        <tr>
+                            <td>Student satisfaction with the course</td>
+                            <td><input type="radio" name="student_satisfaction" value="4" required></td>
+                            <td><input type="radio" name="student_satisfaction" value="3"></td>
+                            <td><input type="radio" name="student_satisfaction" value="2"></td>
+                            <td><input type="radio" name="student_satisfaction" value="1"></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Additional Comments</h3>
+                <textarea name="comments" placeholder="Any other comments or suggestions to improve the course"></textarea>
+
+                <h3>Signature & Date</h3>
+                <input type="text" name="signature" placeholder="Enter signature and date">
+
+                <button type="submit">Submit Feedback</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
